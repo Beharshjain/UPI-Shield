@@ -21,19 +21,19 @@ The checks are combined by a **stacking classifier** (random forest) into one fu
 
 ```mermaid
 flowchart LR
-    IMG[Receipt image] --> OCR[OCR (Tesseract)<br/>locate + read fields]
-    OCR --> CROP[Field crops<br/>bg-normalised, unscaled<br/>on fixed canvas]
-    CROP --> FIELD[Field classifier<br/>RF over crop descriptors<br/>ink / shape / ELA / size]
-    IMG --> CONS[Per-field forensics<br/>as deviations from the<br/>receipt's own median]
-    CONS --> CONSRF[Consistency RF<br/>+ unsupervised outlier]
-    IMG --> ELA[Global forensic stats<br/>ELA / block / noise / DCT]
-    OCR --> RULES[Rule checks<br/>amount vs words, UTR format,<br/>date not in future]
-    FIELD --> FUSE[Random-forest fusion]
+    IMG["Receipt image"] --> OCR["OCR - Tesseract<br/>locate + read fields"]
+    OCR --> CROP["Field crops<br/>bg-normalised, unscaled<br/>on fixed canvas"]
+    CROP --> FIELD["Field classifier<br/>RF over crop descriptors<br/>ink / shape / ELA / size"]
+    IMG --> CONS["Per-field forensics<br/>as deviations from the<br/>receipt's own median"]
+    CONS --> CONSRF["Consistency RF<br/>+ unsupervised outlier"]
+    IMG --> ELA["Global forensic stats<br/>ELA / block / noise / DCT"]
+    OCR --> RULES["Rule checks<br/>amount vs words, UTR format,<br/>date not in future"]
+    FIELD --> FUSE["Random-forest fusion"]
     CONSRF --> FUSE
     ELA --> FUSE
     RULES --> FUSE
-    FUSE --> VERDICT[Verdict + suspect-field<br/>highlight + ELA heatmap<br/>+ OCR table]
-    FIELD --> NAME[Evidence-based<br/>tamper naming]
+    FUSE --> VERDICT["Verdict + suspect-field<br/>highlight + ELA heatmap<br/>+ OCR table"]
+    FIELD --> NAME["Evidence-based<br/>tamper naming"]
     RULES --> NAME
     CONSRF --> NAME
 ```
