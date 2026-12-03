@@ -1,0 +1,17 @@
+# Generated data (large, reproducible from src/generate_data.py)
+data/raw/
+data/splits/
+# Trained artefacts (large; reproduce with `make train`, or download
+# from the GitHub Release)
+results/*.keras
+results/*.joblib
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Notebooks
+.ipynb_checkpoints/
+# OS
+.DS_Store
+# Live-demo screenshots of a REAL receipt (personal data) — never push
+results/_live_demo_real_gpay*.png

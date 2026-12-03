@@ -1,0 +1,5 @@
+difficulty,n,fused_accuracy,cnn_accuracy
+easy,43,1.0,0.419
+subtle,132,0.992,0.288
+hard,25,1.0,0.4
+none (genuine),200,0.02,0.7

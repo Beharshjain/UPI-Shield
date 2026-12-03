@@ -1,0 +1,13 @@
+tensorflow==2.22.0
+streamlit==1.68.0
+fastapi==0.165.0
+uvicorn
+pillow==13.0.0
+numpy
+pandas
+scikit-learn==1.9.1
+matplotlib
+seaborn
+scipy
+pytesseract
+joblib

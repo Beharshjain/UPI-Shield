@@ -1,0 +1,252 @@
+WINNER: ela (best fused accuracy on gen_test (unseen layout D); test fused accuracy as tie-break)
+
+VARIANTS: {
+  "rgb": {
+    "test": {
+      "cnn_accuracy": 0.5859030837004405,
+      "fused_accuracy": 0.7092511013215859,
+      "fused_f1": 0.6597938144329897,
+      "fused_roc_auc": 0.7573208722741432,
+      "fused_ece": 0.02139500734214391,
+      "named_exact_accuracy": 0.467,
+      "head_exact_accuracy": 0.364
+    },
+    "gen_test": {
+      "cnn_accuracy": 0.505,
+      "fused_accuracy": 0.5075,
+      "fused_f1": 0.6700167504187605,
+      "fused_roc_auc": 0.740125,
+      "fused_ece": 0.14777500000000005,
+      "named_exact_accuracy": 0.355,
+      "head_exact_accuracy": 0.205
+    }
+  },
+  "ela": {
+    "test": {
+      "cnn_accuracy": 0.5947136563876652,
+      "fused_accuracy": 0.7224669603524229,
+      "fused_f1": 0.6358381502890174,
+      "fused_roc_auc": 0.766043613707165,
+      "fused_ece": 0.028693098384728288,
+      "named_exact_accuracy": 0.383,
+      "head_exact_accuracy": 0.28
+    },
+    "gen_test": {
+      "cnn_accuracy": 0.515,
+      "fused_accuracy": 0.5075,
+      "fused_f1": 0.66890756302521,
+      "fused_roc_auc": 0.7284249999999999,
+      "fused_ece": 0.15724166666666667,
+      "named_exact_accuracy": 0.42,
+      "head_exact_accuracy": 0.245
+    }
+  }
+}
+
+########## variant=rgb ##########
+=== test — CNN-only (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.59      0.72      0.65       120
+    tampered       0.58      0.44      0.50       107
+
+    accuracy                           0.59       227
+   macro avg       0.58      0.58      0.57       227
+weighted avg       0.58      0.59      0.58       227
+
+=== test — FUSED (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.69      0.81      0.75       120
+    tampered       0.74      0.60      0.66       107
+
+    accuracy                           0.71       227
+   macro avg       0.71      0.70      0.70       227
+weighted avg       0.71      0.71      0.71       227
+
+=== test — tamper-type head (7-way) ===
+                precision    recall  f1-score   support
+
+       genuine       0.33      0.02      0.03       120
+amount_changed       0.33      0.33      0.33        21
+   utr_changed       0.03      0.11      0.05        19
+  name_changed       0.21      0.68      0.33        19
+  date_changed       0.11      0.28      0.16        18
+  pasted_block       0.70      0.47      0.56        15
+  recompressed       0.29      0.33      0.31        15
+
+      accuracy                           0.18       227
+     macro avg       0.29      0.32      0.25       227
+  weighted avg       0.30      0.18      0.15       227
+
+=== test — difficulty head (4-way) ===
+              precision    recall  f1-score   support
+
+        none       0.56      0.95      0.70       120
+        easy       1.00      0.10      0.17        21
+      subtle       0.45      0.13      0.20        68
+        hard       0.00      0.00      0.00        18
+
+    accuracy                           0.55       227
+   macro avg       0.50      0.29      0.27       227
+weighted avg       0.52      0.55      0.45       227
+
+=== test — fused confusion (rows=true, cols=pred) ===
+[[97 23]
+ [43 64]]
+
+########## variant=rgb ##########
+=== gen_test — CNN-only (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.51      0.21      0.30       200
+    tampered       0.50      0.80      0.62       200
+
+    accuracy                           0.51       400
+   macro avg       0.51      0.51      0.46       400
+weighted avg       0.51      0.51      0.46       400
+
+=== gen_test — FUSED (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       1.00      0.01      0.03       200
+    tampered       0.50      1.00      0.67       200
+
+    accuracy                           0.51       400
+   macro avg       0.75      0.51      0.35       400
+weighted avg       0.75      0.51      0.35       400
+
+=== gen_test — tamper-type head (7-way) ===
+                precision    recall  f1-score   support
+
+       genuine       0.00      0.00      0.00       200
+amount_changed       0.12      0.07      0.09        40
+   utr_changed       0.04      0.03      0.03        36
+  name_changed       0.13      0.53      0.21        36
+  date_changed       0.08      0.50      0.14        32
+  pasted_block       0.33      0.07      0.12        28
+  recompressed       0.00      0.00      0.00        28
+
+      accuracy                           0.10       400
+     macro avg       0.10      0.17      0.08       400
+  weighted avg       0.06      0.10      0.05       400
+
+=== gen_test — difficulty head (4-way) ===
+              precision    recall  f1-score   support
+
+        none       0.53      0.60      0.56       200
+        easy       0.00      0.00      0.00        43
+      subtle       0.31      0.40      0.35       132
+        hard       0.00      0.00      0.00        25
+
+    accuracy                           0.43       400
+   macro avg       0.21      0.25      0.23       400
+weighted avg       0.37      0.43      0.40       400
+
+=== gen_test — fused confusion (rows=true, cols=pred) ===
+[[  3 197]
+ [  0 200]]
+
+########## variant=ela ##########
+=== test — CNN-only (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.57      0.95      0.71       120
+    tampered       0.78      0.20      0.31       107
+
+    accuracy                           0.59       227
+   macro avg       0.67      0.57      0.51       227
+weighted avg       0.67      0.59      0.52       227
+
+=== test — FUSED (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.68      0.91      0.78       120
+    tampered       0.83      0.51      0.64       107
+
+    accuracy                           0.72       227
+   macro avg       0.76      0.71      0.71       227
+weighted avg       0.75      0.72      0.71       227
+
+=== test — tamper-type head (7-way) ===
+                precision    recall  f1-score   support
+
+       genuine       0.63      0.63      0.63       120
+amount_changed       0.57      0.19      0.29        21
+   utr_changed       0.00      0.00      0.00        19
+  name_changed       0.18      0.47      0.26        19
+  date_changed       0.23      0.17      0.19        18
+  pasted_block       0.52      0.73      0.61        15
+  recompressed       0.27      0.20      0.23        15
+
+      accuracy                           0.47       227
+     macro avg       0.34      0.34      0.32       227
+  weighted avg       0.47      0.47      0.45       227
+
+=== test — difficulty head (4-way) ===
+              precision    recall  f1-score   support
+
+        none       0.55      0.94      0.69       120
+        easy       1.00      0.29      0.44        21
+      subtle       0.23      0.04      0.07        68
+        hard       0.50      0.06      0.10        18
+
+    accuracy                           0.54       227
+   macro avg       0.57      0.33      0.33       227
+weighted avg       0.49      0.54      0.44       227
+
+=== test — fused confusion (rows=true, cols=pred) ===
+[[109  11]
+ [ 52  55]]
+
+########## variant=ela ##########
+=== gen_test — CNN-only (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.51      0.70      0.59       200
+    tampered       0.52      0.33      0.40       200
+
+    accuracy                           0.52       400
+   macro avg       0.52      0.52      0.50       400
+weighted avg       0.52      0.52      0.50       400
+
+=== gen_test — FUSED (binary) ===
+              precision    recall  f1-score   support
+
+     genuine       0.80      0.02      0.04       200
+    tampered       0.50      0.99      0.67       200
+
+    accuracy                           0.51       400
+   macro avg       0.65      0.51      0.35       400
+weighted avg       0.65      0.51      0.35       400
+
+=== gen_test — tamper-type head (7-way) ===
+                precision    recall  f1-score   support
+
+       genuine       0.46      0.09      0.14       200
+amount_changed       0.50      0.05      0.09        40
+   utr_changed       0.00      0.00      0.00        36
+  name_changed       0.09      0.31      0.14        36
+  date_changed       0.09      0.41      0.15        32
+  pasted_block       0.19      0.57      0.29        28
+  recompressed       0.64      0.25      0.36        28
+
+      accuracy                           0.17       400
+     macro avg       0.28      0.24      0.17       400
+  weighted avg       0.35      0.17      0.15       400
+
+=== gen_test — difficulty head (4-way) ===
+              precision    recall  f1-score   support
+
+        none       0.50      0.76      0.60       200
+        easy       0.35      0.19      0.24        43
+      subtle       0.30      0.17      0.22       132
+        hard       0.00      0.00      0.00        25
+
+    accuracy                           0.46       400
+   macro avg       0.29      0.28      0.27       400
+weighted avg       0.39      0.46      0.40       400
+
+=== gen_test — fused confusion (rows=true, cols=pred) ===
+[[  4 196]
+ [  1 199]]

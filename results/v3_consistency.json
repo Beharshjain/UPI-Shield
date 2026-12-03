@@ -1,0 +1,381 @@
+{
+  "thresholds_from_train": {
+    "unsupervised": 1.8873713913579209,
+    "rf": 0.5699999999999666
+  },
+  "val": {
+    "n": 227,
+    "unsupervised": {
+      "auc": 0.66,
+      "accuracy@train_threshold": 0.656,
+      "threshold": 1.887,
+      "genuine_accuracy": 0.975,
+      "tampered_detection": 0.299
+    },
+    "rf": {
+      "auc": 0.744,
+      "accuracy@train_threshold": 0.67,
+      "threshold": 0.57,
+      "genuine_accuracy": 0.975,
+      "tampered_detection": 0.327
+    },
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 21,
+        "unsupervised": 0.667,
+        "rf": 0.714
+      },
+      {
+        "difficulty": "subtle",
+        "n": 68,
+        "unsupervised": 0.206,
+        "rf": 0.25
+      },
+      {
+        "difficulty": "hard",
+        "n": 18,
+        "unsupervised": 0.222,
+        "rf": 0.167
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 120,
+        "unsupervised": 0.975,
+        "rf": 0.975
+      }
+    ],
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 21,
+        "unsupervised_detection": 0.286,
+        "rf_detection": 0.286
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 18,
+        "unsupervised_detection": 0.167,
+        "rf_detection": 0.167
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 19,
+        "unsupervised_detection": 1.0,
+        "rf_detection": 1.0
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 15,
+        "unsupervised_detection": 0.0,
+        "rf_detection": 0.267
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 15,
+        "unsupervised_detection": 0.0,
+        "rf_detection": 0.0
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 19,
+        "unsupervised_detection": 0.211,
+        "rf_detection": 0.158
+      }
+    ],
+    "field_naming": {
+      "overall": 0.467,
+      "n": 92,
+      "per_type": {
+        "utr_changed": 0.316,
+        "name_changed": 1.0,
+        "amount_changed": 0.333,
+        "date_changed": 0.222,
+        "pasted_block": 0.467
+      }
+    }
+  },
+  "test": {
+    "n": 227,
+    "unsupervised": {
+      "auc": 0.626,
+      "accuracy@train_threshold": 0.634,
+      "threshold": 1.887,
+      "genuine_accuracy": 0.95,
+      "tampered_detection": 0.28
+    },
+    "rf": {
+      "auc": 0.73,
+      "accuracy@train_threshold": 0.656,
+      "threshold": 0.57,
+      "genuine_accuracy": 0.967,
+      "tampered_detection": 0.308
+    },
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 21,
+        "unsupervised": 0.667,
+        "rf": 0.714
+      },
+      {
+        "difficulty": "subtle",
+        "n": 68,
+        "unsupervised": 0.191,
+        "rf": 0.206
+      },
+      {
+        "difficulty": "hard",
+        "n": 18,
+        "unsupervised": 0.167,
+        "rf": 0.222
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 120,
+        "unsupervised": 0.95,
+        "rf": 0.967
+      }
+    ],
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 21,
+        "unsupervised_detection": 0.238,
+        "rf_detection": 0.238
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 18,
+        "unsupervised_detection": 0.167,
+        "rf_detection": 0.167
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 19,
+        "unsupervised_detection": 1.0,
+        "rf_detection": 1.0
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 15,
+        "unsupervised_detection": 0.0,
+        "rf_detection": 0.133
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 15,
+        "unsupervised_detection": 0.0,
+        "rf_detection": 0.067
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 19,
+        "unsupervised_detection": 0.158,
+        "rf_detection": 0.158
+      }
+    ],
+    "field_naming": {
+      "overall": 0.522,
+      "n": 92,
+      "per_type": {
+        "amount_changed": 0.381,
+        "date_changed": 0.167,
+        "pasted_block": 0.533,
+        "name_changed": 1.0,
+        "utr_changed": 0.526
+      }
+    }
+  },
+  "gen_test": {
+    "n": 400,
+    "unsupervised": {
+      "auc": 0.673,
+      "accuracy@train_threshold": 0.655,
+      "threshold": 1.887,
+      "genuine_accuracy": 0.955,
+      "tampered_detection": 0.355
+    },
+    "rf": {
+      "auc": 0.738,
+      "accuracy@train_threshold": 0.65,
+      "threshold": 0.57,
+      "genuine_accuracy": 1.0,
+      "tampered_detection": 0.3
+    },
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 43,
+        "unsupervised": 0.628,
+        "rf": 0.628
+      },
+      {
+        "difficulty": "subtle",
+        "n": 132,
+        "unsupervised": 0.288,
+        "rf": 0.227
+      },
+      {
+        "difficulty": "hard",
+        "n": 25,
+        "unsupervised": 0.24,
+        "rf": 0.12
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 200,
+        "unsupervised": 0.955,
+        "rf": 1.0
+      }
+    ],
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 40,
+        "unsupervised_detection": 0.275,
+        "rf_detection": 0.275
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 32,
+        "unsupervised_detection": 0.219,
+        "rf_detection": 0.156
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 36,
+        "unsupervised_detection": 1.0,
+        "rf_detection": 1.0
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 28,
+        "unsupervised_detection": 0.071,
+        "rf_detection": 0.036
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 28,
+        "unsupervised_detection": 0.179,
+        "rf_detection": 0.036
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 36,
+        "unsupervised_detection": 0.278,
+        "rf_detection": 0.167
+      }
+    ],
+    "field_naming": {
+      "overall": 0.483,
+      "n": 172,
+      "per_type": {
+        "name_changed": 0.972,
+        "utr_changed": 0.333,
+        "date_changed": 0.25,
+        "amount_changed": 0.55,
+        "pasted_block": 0.214
+      }
+    }
+  },
+  "gen_test_e": {
+    "n": 400,
+    "unsupervised": {
+      "auc": 0.665,
+      "accuracy@train_threshold": 0.625,
+      "threshold": 1.887,
+      "genuine_accuracy": 0.9,
+      "tampered_detection": 0.35
+    },
+    "rf": {
+      "auc": 0.699,
+      "accuracy@train_threshold": 0.64,
+      "threshold": 0.57,
+      "genuine_accuracy": 0.985,
+      "tampered_detection": 0.295
+    },
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 40,
+        "unsupervised": 0.65,
+        "rf": 0.6
+      },
+      {
+        "difficulty": "subtle",
+        "n": 148,
+        "unsupervised": 0.27,
+        "rf": 0.209
+      },
+      {
+        "difficulty": "hard",
+        "n": 12,
+        "unsupervised": 0.333,
+        "rf": 0.333
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 200,
+        "unsupervised": 0.9,
+        "rf": 0.985
+      }
+    ],
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 40,
+        "unsupervised_detection": 0.225,
+        "rf_detection": 0.2
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 32,
+        "unsupervised_detection": 0.219,
+        "rf_detection": 0.156
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 36,
+        "unsupervised_detection": 1.0,
+        "rf_detection": 1.0
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 28,
+        "unsupervised_detection": 0.143,
+        "rf_detection": 0.071
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 28,
+        "unsupervised_detection": 0.214,
+        "rf_detection": 0.036
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 36,
+        "unsupervised_detection": 0.222,
+        "rf_detection": 0.194
+      }
+    ],
+    "field_naming": {
+      "overall": 0.494,
+      "n": 172,
+      "per_type": {
+        "utr_changed": 0.444,
+        "pasted_block": 0.143,
+        "amount_changed": 0.5,
+        "date_changed": 0.281,
+        "name_changed": 1.0
+      }
+    }
+  },
+  "field_coverage_ocr": {
+    "amount": 0.999,
+    "utr": 0.974,
+    "date": 1.0,
+    "name": 1.0,
+    "method": 0.998
+  }
+}

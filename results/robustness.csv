@@ -1,0 +1,6 @@
+condition,cnn_accuracy,fused_accuracy,accuracy,n
+jpeg_q90,0.5286,0.5639,0.5639,227
+jpeg_q70,0.5551,0.5859,0.5859,227
+jpeg_q50,0.5154,0.6211,0.6211,227
+jpeg_q30,0.5815,0.5859,0.5859,227
+centre_crop_95pct,0.6079,0.7004,0.7004,227

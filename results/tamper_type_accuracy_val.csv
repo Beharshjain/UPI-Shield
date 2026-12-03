@@ -1,0 +1,7 @@
+tamper_type,n,fused_detection_rate,exact_type_accuracy,head_exact_type_accuracy
+amount_changed,21,1.0,0.286,0.286
+utr_changed,19,1.0,0.105,0.105
+name_changed,19,1.0,0.632,0.632
+date_changed,18,1.0,0.111,0.111
+pasted_block,15,1.0,0.8,0.8
+recompressed,15,1.0,0.333,0.333

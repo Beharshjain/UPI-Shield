@@ -1,0 +1,531 @@
+{
+  "variants": {
+    "rgb": {
+      "test": {
+        "cnn_accuracy": 0.5346938775510204,
+        "fused_accuracy": 0.6571428571428571,
+        "fused_f1": 0.6181818181818182,
+        "fused_roc_auc": 0.7073,
+        "fused_ece": 0.03568707482993196,
+        "named_exact_accuracy": 0.432,
+        "head_exact_accuracy": 0.288
+      },
+      "gen_test": {
+        "cnn_accuracy": 0.505,
+        "fused_accuracy": 0.4825,
+        "fused_f1": 0.6509274873524452,
+        "fused_roc_auc": 0.5818375,
+        "fused_ece": 0.17531666666666665,
+        "named_exact_accuracy": 0.355,
+        "head_exact_accuracy": 0.235
+      }
+    },
+    "ela": {
+      "test": {
+        "cnn_accuracy": 0.6204081632653061,
+        "fused_accuracy": 0.7061224489795919,
+        "fused_f1": 0.660377358490566,
+        "fused_roc_auc": 0.7810666666666667,
+        "fused_ece": 0.0748027210884354,
+        "named_exact_accuracy": 0.544,
+        "head_exact_accuracy": 0.392
+      },
+      "gen_test": {
+        "cnn_accuracy": 0.5375,
+        "fused_accuracy": 0.495,
+        "fused_f1": 0.6622073578595318,
+        "fused_roc_auc": 0.583575,
+        "fused_ece": 0.20782499999999995,
+        "named_exact_accuracy": 0.38,
+        "head_exact_accuracy": 0.25
+      }
+    }
+  },
+  "winner": "ela",
+  "winner_selection": "best fused accuracy on gen_test (unseen layout D); test fused accuracy as tie-break",
+  "test": {
+    "cnn_accuracy": 0.6204081632653061,
+    "cnn_precision": 0.7580645161290323,
+    "cnn_recall": 0.376,
+    "cnn_f1": 0.5026737967914439,
+    "cnn_roc_auc": 0.6451333333333333,
+    "fused_accuracy": 0.7061224489795919,
+    "fused_precision": 0.8045977011494253,
+    "fused_recall": 0.56,
+    "fused_f1": 0.660377358490566,
+    "fused_roc_auc": 0.7810666666666667,
+    "n": 245,
+    "n_tampered": 125,
+    "tamper_type_exact_accuracy": 0.544,
+    "difficulty_accuracy": 0.5265306122448979,
+    "verdict_Likely Genuine": 93,
+    "verdict_Likely Tampered": 42,
+    "verdict_Uncertain \u2014 manual check": 110,
+    "verdict_decided_accuracy": 0.8,
+    "verdict_decided_n": 135,
+    "fused_ece": 0.0748027210884354,
+    "calibration_bins": [
+      {
+        "bin": "0.0-0.2",
+        "n": 9,
+        "mean_score": 0.172,
+        "frac_tampered": 0.333
+      },
+      {
+        "bin": "0.2-0.4",
+        "n": 110,
+        "mean_score": 0.297,
+        "frac_tampered": 0.273
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 75,
+        "mean_score": 0.495,
+        "frac_tampered": 0.613
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 27,
+        "mean_score": 0.679,
+        "frac_tampered": 0.815
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 24,
+        "mean_score": 0.929,
+        "frac_tampered": 1.0
+      }
+    ],
+    "naming": {
+      "overall_head_exact_accuracy": 0.392,
+      "overall_named_exact_accuracy": 0.544,
+      "method_counts": {
+        "head": 95,
+        "localisation:ela": 16,
+        "rule:amount-words": 14
+      },
+      "per_type": [
+        {
+          "tamper_type": "amount_changed",
+          "n": 23,
+          "head_exact_accuracy": 0.174,
+          "named_exact_accuracy": 0.609
+        },
+        {
+          "tamper_type": "utr_changed",
+          "n": 22,
+          "head_exact_accuracy": 0.0,
+          "named_exact_accuracy": 0.227
+        },
+        {
+          "tamper_type": "name_changed",
+          "n": 21,
+          "head_exact_accuracy": 0.333,
+          "named_exact_accuracy": 0.333
+        },
+        {
+          "tamper_type": "date_changed",
+          "n": 20,
+          "head_exact_accuracy": 0.45,
+          "named_exact_accuracy": 0.65
+        },
+        {
+          "tamper_type": "pasted_block",
+          "n": 19,
+          "head_exact_accuracy": 0.526,
+          "named_exact_accuracy": 0.526
+        },
+        {
+          "tamper_type": "recompressed",
+          "n": 20,
+          "head_exact_accuracy": 0.95,
+          "named_exact_accuracy": 0.95
+        }
+      ]
+    },
+    "head_tamper_type_exact_accuracy": 0.392,
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 23,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.609,
+        "head_exact_type_accuracy": 0.174
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 22,
+        "fused_detection_rate": 0.364,
+        "exact_type_accuracy": 0.227,
+        "head_exact_type_accuracy": 0.0
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 21,
+        "fused_detection_rate": 0.667,
+        "exact_type_accuracy": 0.333,
+        "head_exact_type_accuracy": 0.333
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 20,
+        "fused_detection_rate": 0.15,
+        "exact_type_accuracy": 0.65,
+        "head_exact_type_accuracy": 0.45
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 19,
+        "fused_detection_rate": 0.737,
+        "exact_type_accuracy": 0.526,
+        "head_exact_type_accuracy": 0.526
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 20,
+        "fused_detection_rate": 0.4,
+        "exact_type_accuracy": 0.95,
+        "head_exact_type_accuracy": 0.95
+      }
+    ],
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 30,
+        "fused_accuracy": 0.7,
+        "cnn_accuracy": 0.7
+      },
+      {
+        "difficulty": "subtle",
+        "n": 67,
+        "fused_accuracy": 0.403,
+        "cnn_accuracy": 0.239
+      },
+      {
+        "difficulty": "hard",
+        "n": 28,
+        "fused_accuracy": 0.786,
+        "cnn_accuracy": 0.357
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 120,
+        "fused_accuracy": 0.858,
+        "cnn_accuracy": 0.875
+      }
+    ],
+    "per_template": {
+      "A": 0.735,
+      "B": 0.694,
+      "C": 0.653,
+      "E": 0.714,
+      "F": 0.735
+    }
+  },
+  "gen_test": {
+    "cnn_accuracy": 0.5375,
+    "cnn_precision": 0.5477707006369427,
+    "cnn_recall": 0.43,
+    "cnn_f1": 0.48179271708683474,
+    "cnn_roc_auc": 0.54295,
+    "fused_accuracy": 0.495,
+    "fused_precision": 0.49748743718592964,
+    "fused_recall": 0.99,
+    "fused_f1": 0.6622073578595318,
+    "fused_roc_auc": 0.583575,
+    "n": 400,
+    "n_tampered": 200,
+    "tamper_type_exact_accuracy": 0.38,
+    "difficulty_accuracy": 0.485,
+    "verdict_Likely Genuine": 0,
+    "verdict_Likely Tampered": 265,
+    "verdict_Uncertain \u2014 manual check": 135,
+    "verdict_decided_accuracy": 0.5132075471698113,
+    "verdict_decided_n": 265,
+    "fused_ece": 0.20782499999999995,
+    "calibration_bins": [
+      {
+        "bin": "0.4-0.6",
+        "n": 51,
+        "mean_score": 0.571,
+        "frac_tampered": 0.51
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 262,
+        "mean_score": 0.681,
+        "frac_tampered": 0.431
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 87,
+        "mean_score": 0.868,
+        "frac_tampered": 0.701
+      }
+    ],
+    "naming": {
+      "overall_head_exact_accuracy": 0.25,
+      "overall_named_exact_accuracy": 0.38,
+      "method_counts": {
+        "head": 166,
+        "rule:amount-words": 15,
+        "localisation:ela": 19
+      },
+      "per_type": [
+        {
+          "tamper_type": "amount_changed",
+          "n": 40,
+          "head_exact_accuracy": 0.025,
+          "named_exact_accuracy": 0.4
+        },
+        {
+          "tamper_type": "utr_changed",
+          "n": 36,
+          "head_exact_accuracy": 0.0,
+          "named_exact_accuracy": 0.194
+        },
+        {
+          "tamper_type": "name_changed",
+          "n": 36,
+          "head_exact_accuracy": 0.167,
+          "named_exact_accuracy": 0.194
+        },
+        {
+          "tamper_type": "date_changed",
+          "n": 32,
+          "head_exact_accuracy": 0.156,
+          "named_exact_accuracy": 0.312
+        },
+        {
+          "tamper_type": "pasted_block",
+          "n": 28,
+          "head_exact_accuracy": 0.893,
+          "named_exact_accuracy": 0.821
+        },
+        {
+          "tamper_type": "recompressed",
+          "n": 28,
+          "head_exact_accuracy": 0.464,
+          "named_exact_accuracy": 0.464
+        }
+      ]
+    },
+    "head_tamper_type_exact_accuracy": 0.25,
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 40,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.4,
+        "head_exact_type_accuracy": 0.025
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 36,
+        "fused_detection_rate": 0.972,
+        "exact_type_accuracy": 0.194,
+        "head_exact_type_accuracy": 0.0
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 36,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.194,
+        "head_exact_type_accuracy": 0.167
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 32,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.312,
+        "head_exact_type_accuracy": 0.156
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 28,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.821,
+        "head_exact_type_accuracy": 0.893
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 28,
+        "fused_detection_rate": 0.964,
+        "exact_type_accuracy": 0.464,
+        "head_exact_type_accuracy": 0.464
+      }
+    ],
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 33,
+        "fused_accuracy": 0.97,
+        "cnn_accuracy": 0.727
+      },
+      {
+        "difficulty": "subtle",
+        "n": 152,
+        "fused_accuracy": 1.0,
+        "cnn_accuracy": 0.342
+      },
+      {
+        "difficulty": "hard",
+        "n": 15,
+        "fused_accuracy": 0.933,
+        "cnn_accuracy": 0.667
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 200,
+        "fused_accuracy": 0.0,
+        "cnn_accuracy": 0.645
+      }
+    ],
+    "per_template": {
+      "D": 0.495
+    }
+  },
+  "naming": {
+    "test": {
+      "overall_head_exact_accuracy": 0.392,
+      "overall_named_exact_accuracy": 0.544,
+      "method_counts": {
+        "head": 95,
+        "localisation:ela": 16,
+        "rule:amount-words": 14
+      },
+      "per_type": [
+        {
+          "tamper_type": "amount_changed",
+          "n": 23,
+          "head_exact_accuracy": 0.174,
+          "named_exact_accuracy": 0.609
+        },
+        {
+          "tamper_type": "utr_changed",
+          "n": 22,
+          "head_exact_accuracy": 0.0,
+          "named_exact_accuracy": 0.227
+        },
+        {
+          "tamper_type": "name_changed",
+          "n": 21,
+          "head_exact_accuracy": 0.333,
+          "named_exact_accuracy": 0.333
+        },
+        {
+          "tamper_type": "date_changed",
+          "n": 20,
+          "head_exact_accuracy": 0.45,
+          "named_exact_accuracy": 0.65
+        },
+        {
+          "tamper_type": "pasted_block",
+          "n": 19,
+          "head_exact_accuracy": 0.526,
+          "named_exact_accuracy": 0.526
+        },
+        {
+          "tamper_type": "recompressed",
+          "n": 20,
+          "head_exact_accuracy": 0.95,
+          "named_exact_accuracy": 0.95
+        }
+      ]
+    },
+    "gen_test": {
+      "overall_head_exact_accuracy": 0.25,
+      "overall_named_exact_accuracy": 0.38,
+      "method_counts": {
+        "head": 166,
+        "rule:amount-words": 15,
+        "localisation:ela": 19
+      },
+      "per_type": [
+        {
+          "tamper_type": "amount_changed",
+          "n": 40,
+          "head_exact_accuracy": 0.025,
+          "named_exact_accuracy": 0.4
+        },
+        {
+          "tamper_type": "utr_changed",
+          "n": 36,
+          "head_exact_accuracy": 0.0,
+          "named_exact_accuracy": 0.194
+        },
+        {
+          "tamper_type": "name_changed",
+          "n": 36,
+          "head_exact_accuracy": 0.167,
+          "named_exact_accuracy": 0.194
+        },
+        {
+          "tamper_type": "date_changed",
+          "n": 32,
+          "head_exact_accuracy": 0.156,
+          "named_exact_accuracy": 0.312
+        },
+        {
+          "tamper_type": "pasted_block",
+          "n": 28,
+          "head_exact_accuracy": 0.893,
+          "named_exact_accuracy": 0.821
+        },
+        {
+          "tamper_type": "recompressed",
+          "n": 28,
+          "head_exact_accuracy": 0.464,
+          "named_exact_accuracy": 0.464
+        }
+      ]
+    }
+  },
+  "val": {
+    "uncertain_rate": 0.0
+  },
+  "robustness_test": [
+    {
+      "condition": "jpeg_q90",
+      "cnn_accuracy": 0.5347,
+      "fused_accuracy": 0.5224,
+      "accuracy": 0.5224,
+      "n": 245
+    },
+    {
+      "condition": "jpeg_q70",
+      "cnn_accuracy": 0.5265,
+      "fused_accuracy": 0.5633,
+      "accuracy": 0.5633,
+      "n": 245
+    },
+    {
+      "condition": "jpeg_q50",
+      "cnn_accuracy": 0.5633,
+      "fused_accuracy": 0.6041,
+      "accuracy": 0.6041,
+      "n": 245
+    },
+    {
+      "condition": "jpeg_q30",
+      "cnn_accuracy": 0.5102,
+      "fused_accuracy": 0.551,
+      "accuracy": 0.551,
+      "n": 245
+    },
+    {
+      "condition": "centre_crop_95pct",
+      "cnn_accuracy": 0.5755,
+      "fused_accuracy": 0.6408,
+      "accuracy": 0.6408,
+      "n": 245
+    }
+  ],
+  "ocr": {
+    "available": true,
+    "n": 120,
+    "utr": 0.992,
+    "amount": 0.983,
+    "date": 1.0
+  }
+}

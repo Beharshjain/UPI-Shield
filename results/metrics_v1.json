@@ -1,0 +1,276 @@
+{
+  "test": {
+    "cnn_accuracy": 0.7194570135746606,
+    "cnn_precision": 0.782608695652174,
+    "cnn_recall": 0.5346534653465347,
+    "cnn_f1": 0.6352941176470588,
+    "cnn_roc_auc": 0.8173267326732672,
+    "fused_accuracy": 0.8280542986425339,
+    "fused_precision": 0.8315789473684211,
+    "fused_recall": 0.7821782178217822,
+    "fused_f1": 0.8061224489795918,
+    "fused_roc_auc": 0.8820132013201321,
+    "n": 221,
+    "n_tampered": 101,
+    "tamper_type_exact_accuracy": 0.6923076923076923,
+    "difficulty_accuracy": 0.6923076923076923,
+    "verdict_Likely Genuine": 110,
+    "verdict_Likely Tampered": 77,
+    "verdict_Uncertain \u2014 manual check": 34,
+    "verdict_decided_accuracy": 0.8663101604278075,
+    "verdict_decided_n": 187,
+    "fused_ece": 0.04499245852187033,
+    "calibration_bins": [
+      {
+        "bin": "0.0-0.2",
+        "n": 67,
+        "mean_score": 0.117,
+        "frac_tampered": 0.119
+      },
+      {
+        "bin": "0.2-0.4",
+        "n": 52,
+        "mean_score": 0.272,
+        "frac_tampered": 0.173
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 17,
+        "mean_score": 0.522,
+        "frac_tampered": 0.706
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 28,
+        "mean_score": 0.696,
+        "frac_tampered": 0.714
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 57,
+        "mean_score": 0.93,
+        "frac_tampered": 0.912
+      }
+    ],
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 21,
+        "fused_detection_rate": 0.905,
+        "exact_type_accuracy": 0.619
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 18,
+        "fused_detection_rate": 0.611,
+        "exact_type_accuracy": 0.0
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 18,
+        "fused_detection_rate": 0.722,
+        "exact_type_accuracy": 0.389
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 16,
+        "fused_detection_rate": 0.625,
+        "exact_type_accuracy": 0.0
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 15,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 1.0
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 13,
+        "fused_detection_rate": 0.846,
+        "exact_type_accuracy": 0.154
+      }
+    ],
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 43,
+        "fused_accuracy": 0.953,
+        "cnn_accuracy": 0.721
+      },
+      {
+        "difficulty": "subtle",
+        "n": 34,
+        "fused_accuracy": 0.441,
+        "cnn_accuracy": 0.206
+      },
+      {
+        "difficulty": "hard",
+        "n": 24,
+        "fused_accuracy": 0.958,
+        "cnn_accuracy": 0.667
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 120,
+        "fused_accuracy": 0.867,
+        "cnn_accuracy": 0.875
+      }
+    ],
+    "per_template": {
+      "A": 0.82,
+      "B": 0.836
+    }
+  },
+  "gen_test": {
+    "cnn_accuracy": 0.53,
+    "cnn_precision": 0.5163934426229508,
+    "cnn_recall": 0.945,
+    "cnn_f1": 0.6678445229681979,
+    "cnn_roc_auc": 0.729175,
+    "fused_accuracy": 0.52,
+    "fused_precision": 0.5104166666666666,
+    "fused_recall": 0.98,
+    "fused_f1": 0.6712328767123288,
+    "fused_roc_auc": 0.703,
+    "n": 400,
+    "n_tampered": 200,
+    "tamper_type_exact_accuracy": 0.4525,
+    "difficulty_accuracy": 0.42,
+    "verdict_Likely Genuine": 0,
+    "verdict_Likely Tampered": 344,
+    "verdict_Uncertain \u2014 manual check": 56,
+    "verdict_decided_accuracy": 0.5436046511627907,
+    "verdict_decided_n": 344,
+    "fused_ece": 0.35206666666666664,
+    "calibration_bins": [
+      {
+        "bin": "0.2-0.4",
+        "n": 1,
+        "mean_score": 0.36,
+        "frac_tampered": 0.0
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 40,
+        "mean_score": 0.522,
+        "frac_tampered": 0.25
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 63,
+        "mean_score": 0.682,
+        "frac_tampered": 0.397
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 296,
+        "mean_score": 0.935,
+        "frac_tampered": 0.557
+      }
+    ],
+    "per_tamper": [
+      {
+        "tamper_type": "amount_changed",
+        "n": 40,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.475
+      },
+      {
+        "tamper_type": "utr_changed",
+        "n": 36,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.0
+      },
+      {
+        "tamper_type": "name_changed",
+        "n": 36,
+        "fused_detection_rate": 0.917,
+        "exact_type_accuracy": 0.194
+      },
+      {
+        "tamper_type": "date_changed",
+        "n": 32,
+        "fused_detection_rate": 0.969,
+        "exact_type_accuracy": 0.0
+      },
+      {
+        "tamper_type": "pasted_block",
+        "n": 28,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.964
+      },
+      {
+        "tamper_type": "recompressed",
+        "n": 28,
+        "fused_detection_rate": 1.0,
+        "exact_type_accuracy": 0.0
+      }
+    ],
+    "per_difficulty": [
+      {
+        "difficulty": "easy",
+        "n": 90,
+        "fused_accuracy": 0.967,
+        "cnn_accuracy": 0.944
+      },
+      {
+        "difficulty": "subtle",
+        "n": 67,
+        "fused_accuracy": 0.985,
+        "cnn_accuracy": 0.91
+      },
+      {
+        "difficulty": "hard",
+        "n": 43,
+        "fused_accuracy": 1.0,
+        "cnn_accuracy": 1.0
+      },
+      {
+        "difficulty": "none (genuine)",
+        "n": 200,
+        "fused_accuracy": 0.06,
+        "cnn_accuracy": 0.115
+      }
+    ],
+    "per_template": {
+      "C": 0.52
+    }
+  },
+  "val": {
+    "uncertain_rate": 0.013574660633484163
+  },
+  "robustness_test": [
+    {
+      "condition": "jpeg_q90",
+      "accuracy": 0.7285,
+      "n": 221
+    },
+    {
+      "condition": "jpeg_q70",
+      "accuracy": 0.638,
+      "n": 221
+    },
+    {
+      "condition": "jpeg_q50",
+      "accuracy": 0.7195,
+      "n": 221
+    },
+    {
+      "condition": "jpeg_q30",
+      "accuracy": 0.4796,
+      "n": 221
+    },
+    {
+      "condition": "centre_crop_95pct",
+      "accuracy": 0.4525,
+      "n": 221
+    }
+  ],
+  "ocr": {
+    "available": true,
+    "n": 120,
+    "utr": 0.992,
+    "amount": 1.0,
+    "date": 0.992
+  }
+}
