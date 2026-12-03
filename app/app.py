@@ -75,7 +75,7 @@ def render_single(img, fields=None):
         # Uncertain — the raw fused score is shown for transparency
         # but must not be read as a decision.
         st.error(
-            "### ⚠️ Layout not recognised — cannot decide\n\n"
+            "### Warning: Layout not recognised — cannot decide\n\n"
             f"{guard.get('reason', '')}. "
             f"Only {guard.get('fields_found_primary', 0)} field(s) were "
             "located by OCR on the primary pass, so this receipt does "
@@ -156,8 +156,8 @@ def render_single(img, fields=None):
 
     st.subheader("Rule checks (text consistency)")
     for c in result["rule_checks"]:
-        icon = "✅" if c["passed"] is True else \
-            "❌" if c["passed"] is False else "➖"
+        icon = "PASS" if c["passed"] is True else \
+            "FAIL" if c["passed"] is False else "—"
         st.write(f"{icon} **{c['name']}** — {c['detail']}")
     st.caption("The amount-vs-words check is the one the pixels cannot "
                "do: a forger usually changes the digits but forgets the "

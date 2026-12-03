@@ -6,7 +6,7 @@ A fake UPI payment screenshot is one of the most common small frauds in India: a
 
 ## How it works (v3)
 
-No single signal is trusted on its own. The v3 pipeline compares fields against each other instead of classifying whole-image pixels (v1/v2's whole-image CNN learned layout, not forgery — it scored 0.507 on an unseen layout). Four checks are fused:
+I don't trust any single signal on its own. In v3 I compare fields against each other instead of classifying whole-image pixels — in v1/v2 the whole-image CNN learned the layout, not the forgery, and scored 0.507 on an unseen layout. Four checks are fused:
 
 | Check | What it catches | What it cannot do |
 |---|---|---|
@@ -58,7 +58,7 @@ Tamper types: `amount_changed`, `utr_changed`, `name_changed`, `date_changed`, `
 
 ## What changed in v3 (Dec 2026 — the field-comparison fix)
 
-v2's headline failure: fused accuracy **0.507** on unseen layout D, genuine accuracy **0.02**. Two augmentation/layout rounds could not fix a representation that keys on layout. v3 changes the representation instead of the augmentation:
+v2's headline failure was fused accuracy **0.507** on unseen layout D, genuine accuracy **0.02**. Two rounds of augmentation and extra layouts could not fix a model that keys on layout, so in v3 I changed the representation instead of the augmentation:
 
 1. **Field-local detection.** Fields are located with OCR word boxes — the same boxes available at inference, never the generator's boxes. Each field is cropped separately, its background normalised to white (local background colour subtracted), and placed *unscaled* on a fixed 256×64 canvas (RGB grey + ELA grey), so layout position cannot leak but absolute font size and ink colour survive. A classifier scores each field crop; the receipt score is the max field score and the named field is the argmax. Field-level AUC: train OOF 0.836, val 0.897, test 0.876, **D 0.836, E 0.810** — the field signal generalises across layouts, unlike the whole-image CNN. Per field: name 1.000, method 0.98–1.00, amount 0.60–0.82, UTR 0.59–0.64, date 0.59–0.82.
 2. **Within-image consistency.** Every per-field forensic feature (ELA mean/std/p95, noise, edge sharpness, ink colour/fraction, box size) is reported only as a deviation from the receipt's own median field (and, for the four 14 px card rows, from the row median). Absolute levels never enter the model — a layout that shifts every field's ELA by +4 changes nothing (unit-tested: a global ELA shift leaves the consistency vector identical). Two scorers: an unsupervised outlier score (max field mean |z| vs train-genuine scales; AUC 0.63–0.67) and a random forest over the deviation vector (AUC 0.70–0.74). Consistency alone gets **genuine accuracy 0.95–1.00 on unseen layouts** (v2: 0.02 on D) and names the field correctly 0.48–0.52 of the time — but detects only ~25% of tampers on its own, because subtle tampers leave no pixel trace.
@@ -68,7 +68,7 @@ v2's headline failure: fused accuracy **0.507** on unseen layout D, genuine accu
 6. **OCR amount-box fix.** Tesseract misreads ₹ as ¥/=/%/* in `image_to_data`, so the amount field box was located in only 61% of images. The field locator now strips leading non-digits from the token (and accepts comma-dropped amounts) — coverage is now 0.999 for amount, 0.974 UTR, 1.000 date, 1.000 name, 0.998 method.
 7. **App:** the Grad-CAM view is replaced by a suspect-field highlight (a red box on the exact field flagged) plus a per-field score table; batch mode now runs the full v3 pipeline per receipt. The v2 Keras model and its training/evaluation scripts are kept in the repo for comparison; `src/predict.py` now serves v3 (no TensorFlow needed at inference).
 
-**What v3 achieved** (final numbers below): unseen-layout fused accuracy **0.807 (D)** and **0.770 (E)** vs v2's 0.507 and 0.662 (RGB) / 0.593 (ELA); genuine accuracy **0.92 (D) / 0.91 (E)** vs v2's 0.02 / 0.70; seen-test fused accuracy 0.815 vs 0.722; tamper naming 0.57 / 0.60 / 0.63 (test / D / E) vs v2's 0.38 / 0.42; subtle-tamper detection 0.56–0.61 vs v2's 0.37 on test. The model is now also decisive instead of just uncertain: only 11–13% of receipts land in the Uncertain band (v2: 39% test, 59% D), at 0.81–0.85 decided accuracy. JPEG robustness improved a lot (q90 fused 0.744 vs v2's 0.564); centre-crop robustness got worse (0.612 vs 0.700 — the crop shifts the OCR boxes the fields depend on).
+I checked v3 against v2 on the same splits. Unseen-layout accuracy went from 0.507 to **0.807 (D)** and **0.770 (E)**, and genuine accuracy from 0.02 to **0.92 (D) / 0.91 (E)**. Seen-test accuracy went from 0.722 to 0.815. Tamper naming went from 0.38 / 0.42 to 0.57 / 0.60 / 0.63 (test / D / E), and subtle-tamper detection from 0.37 to 0.56–0.61. The model also answers more often now: only 11–13% of receipts land in Uncertain (v2: 39% test, 59% D), at 0.81–0.85 decided accuracy. JPEG robustness got a lot better (q90 fused 0.744 vs v2's 0.564). One thing got worse: centre-crop robustness fell to 0.612 from 0.700 — cropping shifts the OCR boxes the fields depend on.
 
 ## What changed in v3.1 (Dec 2026 — the real-GPay guard)
 
@@ -92,7 +92,7 @@ After the fix the same real receipt returns **Uncertain — manual check** with 
 
 > All numbers below are real, from `scripts/evaluate_v3.py` on the held-out splits (v2 numbers from `results/metrics_v2.json` and `results/v2_on_e.json`). Nothing here is a claim about real-world fraud detection.
 >
-> One honesty note on method: the fusion model's rule features are computed from the manifest's `shown_*` values — the text actually visible in the image, i.e. a perfect-OCR proxy — except the naming numbers, which use real OCR (one Tesseract pass per image, cached in `results/v3_cache.json`). The OCR accuracy table below (98%+ on clean renders, exact-value match) is what justifies that proxy; on noisy real photos the rules would be less reliable.
+> One honesty note on method: the fusion model's rule features are computed from the manifest's `shown_*` values — the text actually visible in the image, i.e. a perfect-OCR proxy — except the naming numbers, which use real OCR (one Tesseract pass per image, cached during the build; the 17 MB cache file is a build artefact and is not shipped in the repo). The OCR accuracy table below (98%+ on clean renders, exact-value match) is what justifies that proxy; on noisy real photos the rules would be less reliable.
 
 ### Headline
 
@@ -168,7 +168,7 @@ Fused ECE on test is 0.032. Of 227 test receipts, 25 (11%) fall in the Uncertain
 
 ### Why this architecture — the failed attempts before it
 
-A CNN trained from scratch sat at chance for 9 epochs (documented in `src/model.py`). The frozen MobileNetV2 + heads (v1/v2) learned the seen layouts but scored 0.507–0.520 on unseen layouts in two versions, and two fix rounds (randomisation, augmentation, ELA inputs, extra layouts E/F) did not move it. A field-crop CNN was tried for v3 and stopped after ~15 CPU-minutes without finishing one fold on this VM. The shipped v3 model is therefore deliberately boring: per-field descriptors + a random forest, and per-field forensics measured against the receipt's own median. It is the representation change — not a bigger model — that fixed generalisation, and the per-field AUCs (0.81–0.88 across all five layouts) are the evidence.
+I tried the bigger models first and they all failed the same way. A CNN trained from scratch sat at chance for 9 epochs (see `src/model.py`). The frozen MobileNetV2 + heads in v1/v2 learned the layouts I trained on but scored 0.507–0.520 on unseen ones, and two fix rounds — randomisation, augmentation, ELA inputs, extra layouts E/F — did not move that number at all. For v3 I tried a field-crop CNN and stopped it after about 15 CPU-minutes: it could not finish one fold on this machine. So the shipped v3 model is deliberately boring: per-field descriptors + a random forest, and per-field forensics measured against the receipt's own median. What fixed generalisation was changing the representation, not a bigger model — the per-field AUCs (0.81–0.88 on all five layouts) are the proof.
 
 ## Threat model — what it catches, what it does not
 
@@ -251,12 +251,15 @@ UPI-Shield/
 ├── docs/recruiter-qa.md
 ├── tests/                 # unittest: rules + ELA/forensics + v2 fix + v3 field
 ├── data/                  # manifest.csv + manifest_e.csv (raw/ is gitignored)
-├── results/               # metrics.json (v3, shipped), metrics_v2.json,
-│   │                      # metrics_v3.json, v2_on_e.json, v3_cache.json,
+├── results/               # metrics.json (v3, shipped), metrics_v1/v2/v3.json,
+│   │                      # v2_on_e.json, v3_consistency.json,
 │   │                      # field_model_v3.joblib, fusion_v3.joblib,
-│   │                      # v3_consistency.joblib, field_crops.npz
-│   ├── metrics_v1.json       # v1 numbers (for comparison)
-│   ├── metrics_v2_round2.json  # v2 fix round 1 (shipped v2 recipe)
-│   └── metrics_v2_round3.json  # v2 fix round 2 (E/F layouts, set aside)
+│   │                      # v3_consistency.joblib, best_model.keras
+│   │                      # (v2 Keras model, kept for comparison),
+│   │                      # plots + per-tamper / per-difficulty CSVs.
+│   │                      # Intermediate files (field crops, OCR cache,
+│   │                      # round-2/round-3 metrics, temp weights) are
+│   │                      # build artefacts and are not shipped — they
+│   │                      # can be regenerated with the scripts above.
 └── samples/               # 4 example receipts (incl. unseen layout D)
 ```

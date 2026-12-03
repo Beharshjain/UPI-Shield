@@ -5,6 +5,17 @@ data/splits/
 # from the GitHub Release)
 results/*.keras
 results/*.joblib
+# Intermediate build artefacts — not shipped; regenerate with the scripts
+# (train.py / evaluate_v3.py / build_v3_cache.py). Keeping them out of
+# the repo is deliberate: a clean results/ is the shipped numbers only.
+results/*.npz
+results/*.weights.h5
+results/*_tmp*
+results/v3_cache.json
+results/history_ela.csv
+results/history_rgb.csv
+results/history_round3_ela.csv
+results/metrics_v2_round*.json
 # Python
 .venv/
 __pycache__/

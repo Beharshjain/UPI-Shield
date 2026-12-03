@@ -756,23 +756,5 @@
       "n": 227,
       "condition": "centre_crop_95pct"
     }
-  ],
-  "ocr": {
-    "available": true,
-    "n": 3000,
-    "method": "exact-value match on all 3000 cached OCR passes (stricter than v2 substring check)",
-    "utr": 0.992,
-    "amount": 0.982,
-    "date": 0.996
-  },
-  "v2_comparison": {
-    "test_fused": 0.722,
-    "gen_test_D_fused": 0.507,
-    "gen_test_D_genuine": 0.02,
-    "gen_test_E_fused_rgb": 0.662,
-    "gen_test_E_fused_ela": 0.593,
-    "gen_test_E_genuine_rgb": 0.695,
-    "note": "v2 numbers: test/gen_test from metrics_v2.json (shipped v2 recipe); E numbers from results/v2_on_e.json (v2 models scored on layout E after the fact). v2 naming test/gen_test: 0.383/0.420."
-  },
-  "shipped": "v3"
+  ]
 }

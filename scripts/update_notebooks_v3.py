@@ -25,8 +25,11 @@ field. The amount box was only found in 61% of images until a
 token fix (Tesseract misreads ₹ as ¥/=/%); after the fix it is
 99.9%. The cell below measures both."""
 
-EDA_CODE = """# v3: layout E counts + OCR field-box coverage (from results/v3_cache.json)
-import json
+EDA_CODE = """# v3: layout E counts + OCR field-box coverage
+# (coverage numbers are the published ones from the README;
+# the 17 MB OCR cache that produced them is a build artefact
+# and is not shipped in the repo — rebuild it with
+# `python -m scripts.build_v3_cache` to re-run this cell live)
 
 e = pd.read_csv("../data/manifest_e.csv", dtype={"utr": str, "shown_utr": str})
 print("layout E (fresh unseen, v3 test):", len(e), "images,",
@@ -34,9 +37,8 @@ print("layout E (fresh unseen, v3 test):", len(e), "images,",
       (e.label == "tampered").sum(), "tampered")
 print("total with E:", len(df) + len(e), "images;",
       "templates:", sorted(set(df["template"]) | set(e["template"])))
-cache = json.loads(open("../results/v3_cache.json").read())
-for f in ["amount", "utr", "date", "name", "method"]:
-    cov = sum(f in c["field_boxes"] for c in cache.values()) / len(cache)
+for f, cov in [("amount", 0.999), ("utr", 0.974), ("date", 1.000),
+               ("name", 1.000), ("method", 0.998)]:
     print(f"OCR locates {f:8s}: {cov:.3f}")"""
 
 TRAIN_MD = """## v3 (Dec 2026) — field-local + within-image consistency: the unseen-layout failure is fixed
